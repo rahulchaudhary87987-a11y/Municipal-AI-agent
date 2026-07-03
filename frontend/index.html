@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agentic Municipal Resolver</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛️</text></svg>"/>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <a href="#" class="nav-brand" onclick="showPage('home')">
+    <div class="brand-icon">🏛️</div>
+    <div>
+      <div class="brand-name">MUNIRESOLVER</div>
+      <div class="brand-sub">AI-Powered Civic Platform</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('home')"      id="nav-home"      class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('submit')"    id="nav-submit">Report Issue</a></li>
+    <li><a href="#" onclick="showPage('dashboard')" id="nav-dashboard">Dashboard</a></li>
+    <li id="nav-auth"><a href="#" onclick="showAuthModal()" id="nav-login">🔐 Login</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HOME ════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-badge"><span class="pulse"></span>AI Agent Online — Auto-Classify + Photo + GPS</div>
+    <h1>SMART CITY<span class="accent-line">ISSUE RESOLVER</span></h1>
+    <p>Describe your problem in plain words — AI automatically identifies the issue type, assigns the right department, and sets priority. Capture a photo with your camera and GPS location is detected automatically.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="showPage('submit')">📷 Report an Issue</button>
+      <button class="btn btn-secondary" onclick="showPage('dashboard')">📊 View Dashboard</button>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number" id="stat-total">—</div><div class="stat-label">Total Reports</div></div>
+      <div class="stat-card"><div class="stat-number" id="stat-pending">—</div><div class="stat-label">Pending</div></div>
+      <div class="stat-card"><div class="stat-number" id="stat-progress">—</div><div class="stat-label">In Progress</div></div>
+      <div class="stat-card"><div class="stat-number" id="stat-resolved">—</div><div class="stat-label">Resolved</div></div>
+      <div class="stat-card"><div class="stat-number" id="stat-critical">—</div><div class="stat-label">Critical</div></div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="section-header"><div class="section-label">Core Features</div><h2>HOW IT WORKS</h2></div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">🤖</span><h3>AI Auto-Classification</h3><p>Just describe the problem in plain language. AI reads your text and automatically identifies the issue type and department — no dropdown needed.</p></div>
+      <div class="feature-card"><span class="feature-icon">📸</span><h3>Camera Capture</h3><p>Open your camera directly in the browser. Take a live photo of the issue or upload from gallery. Visual evidence speeds up resolution.</p></div>
+      <div class="feature-card"><span class="feature-icon">📡</span><h3>Auto GPS Detection</h3><p>One click to detect your exact GPS coordinates using your device's built-in location sensor. No API keys — works everywhere instantly.</p></div>
+      <div class="feature-card"><span class="feature-icon">🎯</span><h3>Priority Scoring</h3><p>AI analyzes urgency keywords and assigns Critical, High, Medium, or Low priority automatically based on your description.</p></div>
+      <div class="feature-card"><span class="feature-icon">🏢</span><h3>Smart Routing</h3><p>Complaints are auto-routed to the correct department — Sanitation, Electricity, Water, Public Works, Parks, or Safety.</p></div>
+      <div class="feature-card"><span class="feature-icon">📊</span><h3>Live Dashboard</h3><p>Track all complaints in real time. Filter by status and priority. Update status directly. Click any card for full details and photo.</p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══ SUBMIT PAGE ═════════════════════════════════════════ -->
+<div id="page-submit" class="page">
+  <div class="container">
+    <div class="page-title">REPORT AN ISSUE</div>
+    <div class="page-subtitle">// Describe the problem — AI will auto-classify everything</div>
+
+    <div class="complaint-form">
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>👤 Your Name <span class="required">*</span></label>
+          <input type="text" id="f-name" placeholder="e.g. Ravi Kumar" maxlength="100"/>
+        </div>
+        <div class="form-group">
+          <label>📍 Location / Area <span class="required">*</span></label>
+          <input type="text" id="f-location" placeholder="e.g. MG Road, Near Bus Stand, Sector 12" maxlength="300"/>
+        </div>
+      </div>
+
+      <!-- AI Live Classification Preview -->
+      <div class="ai-classify-box" id="ai-classify-box" style="display:none">
+        <div class="ai-classify-icon">🤖</div>
+        <div>
+          <div class="ai-classify-label">AI Auto-Detected Issue Type</div>
+          <div class="ai-classify-result" id="ai-classify-result">—</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>
+          📝 Describe the Problem <span class="required">*</span>
+          <span class="ai-hint">← AI reads this to classify automatically</span>
+        </label>
+        <textarea
+          id="f-desc"
+          placeholder="Describe the problem in plain words. Examples:&#10;• 'There is a large pothole on the road causing accidents'&#10;• 'The streetlight near the park has been off for 2 weeks'&#10;• 'Garbage has not been collected for 5 days, bad smell'&#10;• 'Water pipe is leaking on the main road'&#10;&#10;AI will automatically detect the issue type from your description."
+          maxlength="1000"
+          oninput="handleDescriptionInput(this)">
+        </textarea>
+        <div class="char-count"><span id="char-count">0</span> / 1000</div>
+      </div>
+
+      <!-- Photo / Camera Section -->
+      <div class="form-group">
+        <label>📷 Photo Evidence <span class="optional">(Recommended — helps officers resolve faster)</span></label>
+
+        <!-- Source Selection Buttons -->
+        <div class="photo-source-btns" id="photo-source-btns">
+          <button type="button" class="photo-source-btn" onclick="openCamera()">
+            <span class="photo-source-icon">📸</span>
+            <span class="photo-source-label">Open Camera</span>
+            <span class="photo-source-hint">Take a photo now</span>
+          </button>
+          <button type="button" class="photo-source-btn" onclick="document.getElementById('f-photo-gallery').click()">
+            <span class="photo-source-icon">🖼️</span>
+            <span class="photo-source-label">Choose from Gallery</span>
+            <span class="photo-source-hint">Upload existing photo</span>
+          </button>
+        </div>
+
+        <!-- Hidden file inputs -->
+        <input type="file" id="f-photo-camera"  accept="image/*" capture="environment" style="display:none" onchange="handlePhotoSelected(this)"/>
+        <input type="file" id="f-photo-gallery" accept="image/*"                        style="display:none" onchange="handlePhotoSelected(this)"/>
+
+        <!-- Desktop Camera Viewfinder -->
+        <div id="camera-viewfinder" style="display:none">
+          <div class="camera-box">
+            <video id="camera-video" autoplay playsinline></video>
+            <div class="camera-overlay">
+              <div class="camera-frame"></div>
+            </div>
+            <div class="camera-controls">
+              <button type="button" class="btn-flip"    onclick="flipCamera()"   title="Flip Camera">🔄</button>
+              <button type="button" class="btn-capture" onclick="capturePhoto()" title="Take Photo">📸</button>
+              <button type="button" class="btn-cancel"  onclick="closeCamera()"  title="Cancel">✕</button>
+            </div>
+          </div>
+          <canvas id="camera-canvas" style="display:none"></canvas>
+        </div>
+
+        <!-- Photo Preview -->
+        <div id="photo-preview-area" style="display:none">
+          <div class="photo-preview-box">
+            <img id="photo-preview" alt="Captured photo"/>
+            <div class="photo-preview-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="retakePhoto()">🔄 Retake / Change</button>
+              <button type="button" class="btn btn-danger btn-sm"    onclick="removePhoto()">✕ Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GPS Detection -->
+      <div class="form-group">
+        <label>📡 Detect Exact GPS Location <span class="optional">(Uses your device GPS sensor — no API key needed)</span></label>
+        <div class="gps-box">
+          <button type="button" class="btn btn-secondary" onclick="detectGPS()" id="gps-btn">
+            📡 Detect My GPS Location
+          </button>
+          <div class="gps-status-area">
+            <div id="gps-status"  class="gps-status">Click the button to detect your exact GPS coordinates</div>
+            <div id="gps-coords"  class="gps-coords"  style="display:none"></div>
+            <div id="gps-address" class="gps-address" style="display:none"></div>
+          </div>
+        </div>
+        <input type="hidden" id="f-lat"/>
+        <input type="hidden" id="f-lng"/>
+      </div>
+
+      <div class="form-footer">
+        <div class="ai-badge">
+          <div class="ai-dot"></div>
+          AI auto-classifies issue type from your description in real-time
+        </div>
+        <button class="btn btn-primary" onclick="submitComplaint()" id="submit-btn">
+          ⚡ Submit to AI Agent
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DASHBOARD ═══════════════════════════════════════════ -->
+<div id="page-dashboard" class="page">
+  <div class="container" style="max-width:1100px">
+    <div class="page-title">DASHBOARD</div>
+    <div class="page-subtitle">// Real-time complaint tracking and management</div>
+
+    <div class="dashboard-stats">
+      <div class="dash-stat"><div class="dash-stat-num" id="d-total"    style="color:var(--accent)">—</div><div class="dash-stat-label">Total</div></div>
+      <div class="dash-stat"><div class="dash-stat-num" id="d-pending"  style="color:var(--status-pending)">—</div><div class="dash-stat-label">Pending</div></div>
+      <div class="dash-stat"><div class="dash-stat-num" id="d-progress" style="color:var(--status-progress)">—</div><div class="dash-stat-label">In Progress</div></div>
+      <div class="dash-stat"><div class="dash-stat-num" id="d-resolved" style="color:var(--status-resolved)">—</div><div class="dash-stat-label">Resolved</div></div>
+      <div class="dash-stat"><div class="dash-stat-num" id="d-critical" style="color:#dc2626">—</div><div class="dash-stat-label">Critical</div></div>
+    </div>
+
+    <div class="filter-bar">
+      <span class="filter-label">FILTER:</span>
+      <select id="filter-status"   onchange="loadComplaints()">
+        <option value="All">All Status</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+        <option value="On Hold">On Hold</option>
+        <option value="Rejected">Rejected</option>
+      </select>
+      <select id="filter-priority" onchange="loadComplaints()">
+        <option value="All">All Priority</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="filter-sort" onchange="loadComplaints()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="priority">By Priority</option>
+      </select>
+      <button class="btn btn-secondary btn-sm" onclick="loadComplaints()">↻ Refresh</button>
+    </div>
+
+    <div id="complaints-container">
+      <div class="loading"><div class="spinner"></div> Loading complaints...</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ AUTH MODAL ══════════════════════════════════════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px;color:var(--accent);letter-spacing:2px;font-family:var(--font-ui);font-weight:700;margin-bottom:6px;">AUTHENTICATION</div>
+        <h3 id="auth-modal-title">🔐 Login</h3>
+      </div>
+      <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="auth-login-form">
+        <div class="form-group">
+          <label>📧 Email</label>
+          <input type="email" id="login-email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>🔑 Password</label>
+          <input type="password" id="login-password" placeholder="••••••"/>
+        </div>
+        <div id="dept-login-hint" style="font-size:11px;color:var(--text-muted);margin-bottom:12px">
+          <strong>Department Login:</strong><br>
+          sanitation@municipal.demo / dept123<br>
+          water@municipal.demo / dept123<br>
+          electricity@municipal.demo / dept123
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="login()">Login</button>
+        <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
+          Don't have an account? <a href="#" style="color:var(--accent)" onclick="showRegisterForm()">Register</a>
+        </div>
+      </div>
+      <div id="auth-register-form" style="display:none">
+        <div class="form-group">
+          <label>👤 Full Name</label>
+          <input type="text" id="reg-name" placeholder="e.g. Ravi Kumar"/>
+        </div>
+        <div class="form-group">
+          <label>📧 Email</label>
+          <input type="email" id="reg-email" placeholder="your@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>🔑 Password (min 6 chars)</label>
+          <input type="password" id="reg-password" placeholder="••••••"/>
+        </div>
+        <button class="btn btn-primary" style="width:100%" onclick="register()">Create Account</button>
+        <div style="text-align:center;margin-top:16px;font-size:13px;color:var(--text-muted)">
+          Already have an account? <a href="#" style="color:var(--accent)" onclick="showLoginForm()">Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TICKET DETAIL MODAL ══════════════════════════════════ -->
+<div class="modal-overlay" id="ticket-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div style="font-size:11px;color:var(--accent);letter-spacing:2px;font-family:var(--font-ui);font-weight:700;margin-bottom:6px;">TICKET DETAILS</div>
+        <h3 id="modal-ticket-id">—</h3>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<footer>
+  🏛️ Agentic Municipal Resolver &nbsp;|&nbsp;
+  Powered by <span>AI Agent Logic</span> &nbsp;|&nbsp;
+  Camera Capture + GPS + Auto-Classify
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

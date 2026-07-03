@@ -1,0 +1,113 @@
+[
+  {
+    "ticketId": "AMR-20260415-05LU",
+    "name": "soni",
+    "issueType": "Garbage Collection",
+    "description": "garbage issue",
+    "location": "GLA University",
+    "latitude": null,
+    "longitude": null,
+    "photoPath": null,
+    "department": {
+      "dept": "Sanitation Department",
+      "emoji": "🗑️",
+      "color": "#16a34a"
+    },
+    "priority": {
+      "level": "Medium",
+      "color": "#ca8a04",
+      "icon": "📋"
+    },
+    "estimatedResolutionDays": 7,
+    "status": "Resolved",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-15T15:50:18.420Z",
+        "note": "Complaint received and auto-classified by AI agent"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-04-15T15:50:57.933Z",
+        "note": "Status updated via dashboard"
+      }
+    ],
+    "submittedAt": "2026-04-15T15:50:18.420Z",
+    "updatedAt": "2026-04-15T15:50:57.933Z",
+    "aiSummary": "AI Agent analyzed the description and auto-classified this as: \"Garbage Collection\". Priority set to Medium based on urgency keyword analysis. Routed to Sanitation Department for resolution. Estimated resolution within 7 working day(s)."
+  },
+  {
+    "ticketId": "AMR-20260412-HLCQ",
+    "name": "sdgd",
+    "issueType": "Water Supply Issue",
+    "description": "water leakage",
+    "location": "gtrhjft",
+    "latitude": null,
+    "longitude": null,
+    "photoPath": null,
+    "department": {
+      "dept": "Water Department",
+      "emoji": "💧",
+      "color": "#0284c7"
+    },
+    "priority": {
+      "level": "Low",
+      "color": "#16a34a",
+      "icon": "📝"
+    },
+    "estimatedResolutionDays": 12,
+    "status": "Resolved",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-12T18:41:09.822Z",
+        "note": "Complaint received and auto-classified by AI agent"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-04-15T15:50:48.066Z",
+        "note": "Status updated via dashboard"
+      }
+    ],
+    "submittedAt": "2026-04-12T18:41:09.822Z",
+    "updatedAt": "2026-04-15T15:50:48.066Z",
+    "aiSummary": "AI Agent analyzed the description and auto-classified this as: \"Water Supply Issue\". Priority set to Low based on urgency keyword analysis. Routed to Water Department for resolution. Estimated resolution within 12 working day(s)."
+  },
+  {
+    "ticketId": "AMR-20260412-QUDT",
+    "name": "soni",
+    "issueType": "Garbage Collection",
+    "description": "garbage problem",
+    "location": "GLA University",
+    "latitude": null,
+    "longitude": null,
+    "photoPath": null,
+    "department": {
+      "dept": "Sanitation Department",
+      "emoji": "🗑️",
+      "color": "#16a34a"
+    },
+    "priority": {
+      "level": "Medium",
+      "color": "#ca8a04",
+      "icon": "📋"
+    },
+    "estimatedResolutionDays": 7,
+    "status": "Resolved",
+    "statusHistory": [
+      {
+        "status": "Pending",
+        "timestamp": "2026-04-12T18:25:31.459Z",
+        "note": "Complaint received and auto-classified by AI agent"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-04-15T15:50:43.909Z",
+        "note": "Status updated via dashboard"
+      }
+    ],
+    "submittedAt": "2026-04-12T18:25:31.459Z",
+    "updatedAt": "2026-04-15T15:50:43.909Z",
+    "aiSummary": "AI Agent analyzed the description and auto-classified this as: \"Garbage Collection\". Priority set to Medium based on urgency keyword analysis. Routed to Sanitation Department for resolution. Estimated resolution within 7 working day(s)."
+  }
+]

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "dept-sanitation",
+    "name": "Sanitation Department",
+    "email": "sanitation@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Sanitation Department",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-water",
+    "name": "Water Department",
+    "email": "water@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Water Department",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-electricity",
+    "name": "Electricity Department",
+    "email": "electricity@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Electricity Department",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-publicworks",
+    "name": "Public Works Department",
+    "email": "publicworks@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Public Works Department",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-parks",
+    "name": "Parks & Recreation",
+    "email": "parks@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Parks & Recreation",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-safety",
+    "name": "Public Safety",
+    "email": "safety@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Public Safety",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-municipal",
+    "name": "Municipal Services",
+    "email": "municipalservices@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "Municipal Services",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-general",
+    "name": "General Municipal Services",
+    "email": "generalmunicipalservices@municipal.demo",
+    "password": "$2b$10$U0tM.tgg.at.m.gnqxhJw.sCfAt0fXyGFnpEuM3vvTuENOPTzOeZ2",
+    "role": "department",
+    "department": "General Municipal Services",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "dept-mogqrudi2syq",
+    "name": "Sanitation Department",
+    "email": "sanitationdepartment@municipal.demo",
+    "password": "$2b$10$w1lEa0sMCZYhMfy5H8clieyl84C.lZhAyAnWDl3AE.ni1cOAZw/le",
+    "role": "department",
+    "department": "Sanitation Department",
+    "createdAt": "2026-04-27T05:13:34.086Z"
+  },
+  {
+    "id": "dept-mogqrugh2eoq",
+    "name": "Water Department",
+    "email": "waterdepartment@municipal.demo",
+    "password": "$2b$10$DM9aVl26xV5OGQnC7AjI6eERGjcwCkK9y9iKI4tdUqjDVxFpKyPca",
+    "role": "department",
+    "department": "Water Department",
+    "createdAt": "2026-04-27T05:13:34.193Z"
+  },
+  {
+    "id": "dept-mogqrujjuysi",
+    "name": "Electricity Department",
+    "email": "electricitydepartment@municipal.demo",
+    "password": "$2b$10$lj7kewZZZZcqIT0jG7u.BeRAPERTHKbQAGouZUoy.4iciwX0IJR0S",
+    "role": "department",
+    "department": "Electricity Department",
+    "createdAt": "2026-04-27T05:13:34.303Z"
+  },
+  {
+    "id": "dept-mogqrumrtktt",
+    "name": "Public Works Department",
+    "email": "publicworksdepartment@municipal.demo",
+    "password": "$2b$10$n5uMo4hC4lX8urUI/68Ej.gZsHC4kknVmD2aSa18Y1Z9VD1rEhHyu",
+    "role": "department",
+    "department": "Public Works Department",
+    "createdAt": "2026-04-27T05:13:34.419Z"
+  },
+  {
+    "id": "dept-mogqrupnfpxd",
+    "name": "Parks & Recreation",
+    "email": "parksrecreation@municipal.demo",
+    "password": "$2b$10$166Y3/cNJRfW29PCZpPriuxdrIg5fWyFtrybKwmmr1JemkPltzVJK",
+    "role": "department",
+    "department": "Parks & Recreation",
+    "createdAt": "2026-04-27T05:13:34.523Z"
+  },
+  {
+    "id": "dept-mogqrusia0pz",
+    "name": "Public Safety",
+    "email": "publicsafety@municipal.demo",
+    "password": "$2b$10$beVjUKMGdCM3SOxrvICpgOZ4PiTtu9vRo0iaitktr.kjIbSxJqg7W",
+    "role": "department",
+    "department": "Public Safety",
+    "createdAt": "2026-04-27T05:13:34.626Z"
+  },
+  {
+    "id": "usr-mogqt18v4s2l",
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "password": "$2b$10$Pd3yNf9OapyjPi/ZqvRNY.tPh5ilQPSIKV4LOtDAZ5rfWPt/YdCfu",
+    "role": "user",
+    "department": null,
+    "createdAt": "2026-04-27T05:14:29.647Z"
+  },
+  {
+    "id": "usr-mogr3a2td7fp",
+    "name": "keshav",
+    "email": "keshav.pal@gmail.com",
+    "password": "$2b$10$5Sqm49ob9wgGo1ykh1zNDO0Rh9ICgCgBUr0Trg9fGfcCzBSs/aMUS",
+    "role": "user",
+    "department": null,
+    "createdAt": "2026-04-27T05:22:27.653Z"
+  }
+]
